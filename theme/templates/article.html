@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{# Detail page for a publication (Bolt 'entries'). Ported from entry.twig.
+   Optional metadata: Image (header background), Gallery (comma-separated
+   image paths), Parent (slug of the page this entry belongs to). #}
+
+{% block title %}{{ article.title }} | {{ SITENAME }}{% endblock title %}
+
+{% block content %}
+
+{% if article.image %}
+<style>
+	@media screen and (max-width: 4000px) {
+		#wrapper > header {
+			background-image: linear-gradient(to top, rgba(46, 49, 65, 0.6), rgba(46, 49, 65, 0.6)), url("{{ SITEURL }}/images/{{ article.image }}");
+		}
+	}
+</style>
+{% endif %}
+
+<header>
+    <div class="inner">
+        <h2><a href="{{ SITEURL }}/" title="Retour à la page d'accueil">{{ article.title }}</a></h2>
+        <p>{{ article.summary|striptags }}</p>
+    </div>
+</header>
+
+<!-- Content -->
+    <div class="wrapper">
+        <div class="inner">
+
+            {{ article.content }}
+            {% if article.gallery %}
+            <section class="features">
+                {% for image in article.gallery|gallery_list %}
+                    <article>
+                        <a class="image magnific" href="{{ SITEURL }}/images/{{ image.filename }}"><img src="{{ SITEURL }}/images/{{ image.filename }}" alt="{{ image.alt }}" /></a>
+                        {% if image.alt %}<h3 class="major">{{ image.alt }}</h3>{% endif %}
+                    </article>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            {% if article.parent %}
+            {# hidden (unlisted) pages are excluded from `pages` — search both,
+               so entries can link back to their unlisted parent page. #}
+            {% set parent_page = (pages + (hidden_pages|default([])))|selectattr('slug', 'equalto', article.parent)|list|first %}
+            {% if parent_page %}
+	        <!-- Footer -->
+       		<section class="features">
+                	<div class="inner">
+                        	<ul class="actions">
+                                	<li><a href="{{ SITEURL }}/{{ parent_page.url }}" class="button primary">Retour à la page {% if parent_page.retour %}{{ parent_page.retour }}{% else %}précédente{% endif %}</a></li>
+	                        </ul>
+	        	            <ul class="contact">
+                	            <li><a href="{{ SITEURL }}/" class="button primary">Retour à l'accueil</a></li>
+                        	</ul>
+	                </div>
+        	</section>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+{% endblock content %}

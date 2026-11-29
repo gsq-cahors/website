@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+output/
+*.pyc
+
+# old-site data (stays on disk, out of git; the scripts in GSQ/ ARE versioned)
+GSQ/website/
+GSQ/run/
+
+# original Bolt theme, kept as reference — identical copy lives in
+# GSQ/website/bolt/theme/
+template/

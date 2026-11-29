@@ -1,0 +1,3 @@
+{% for title, link in MENUITEMS %}
+    <li><a href="{% if link.startswith(('http', '/')) %}{{ link }}{% else %}{{ SITEURL }}/{{ link }}{% endif %}">{{ title }}</a></li>
+{% endfor %}

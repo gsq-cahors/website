@@ -1,0 +1,3 @@
+pelican
+markdown
+pymysql  # only needed for GSQ/export-bolt.py (Bolt DB export)

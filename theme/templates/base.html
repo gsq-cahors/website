@@ -1,0 +1,128 @@
+<!DOCTYPE HTML>
+<!--
+    Solid State by HTML5 UP
+    html5up.net | @n33co
+    Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+    Ported to Pelican from the Bolt 3 theme.
+-->
+<html lang="fr">
+    <head>
+        <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="{{ SITEURL }}/theme/css/main.css" />
+        <link rel="stylesheet" href="{{ SITEURL }}/theme/vendor/magnific-popup.css" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ SITEURL }}/theme/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ SITEURL }}/theme/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ SITEURL }}/theme/favicon/favicon-16x16.png">
+        <link rel="manifest" href="{{ SITEURL }}/theme/favicon/site.webmanifest">
+        <link rel="mask-icon" href="{{ SITEURL }}/theme/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="{{ SITEURL }}/theme/favicon/favicon.ico">
+        <meta name="msapplication-TileColor" content="#da532c">
+        <meta name="msapplication-config" content="{{ SITEURL }}/theme/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+
+        {# Background photos: optional settings in pelicanconf.py, paths
+           relative to content/images/. Unset = theme default (placeholder
+           for banner/page header, flat background color for body/footer).
+
+           These must be direct rules, NOT values of the --bg-* custom
+           properties from main.css: a relative url() inside a CSS custom
+           property is resolved against the stylesheet that *uses* the
+           variable (theme/css/main.css), not against the page, which
+           breaks the whole site on local file:// previews. Document-
+           relative urls here resolve correctly both locally and on the
+           published site (absolute URLs there). #}
+        {% if BODY_BACKGROUND or PAGE_HEADER_BACKGROUND or BANNER_BACKGROUND or FOOTER_BACKGROUND %}
+        <style>
+          {% if BODY_BACKGROUND %}
+          body {
+            background-image: linear-gradient(to top, rgba(46, 49, 65, 0.6), rgba(46, 49, 65, 0.6)), url("{{ SITEURL }}/images/{{ BODY_BACKGROUND }}");
+          }
+          {% endif %}
+          @media screen and (max-width: 4000px) {
+            {% if PAGE_HEADER_BACKGROUND %}
+            #wrapper > header {
+              background-image: linear-gradient(to top, rgba(46, 49, 65, 0.6), rgba(46, 49, 65, 0.6)), url("{{ SITEURL }}/images/{{ PAGE_HEADER_BACKGROUND }}");
+            }
+            {% endif %}
+            {% if BANNER_BACKGROUND %}
+            #banner {
+              background-image: linear-gradient(to top, rgba(46, 49, 65, 0.6), rgba(46, 49, 65, 0.6)), url("{{ SITEURL }}/images/{{ BANNER_BACKGROUND }}");
+            }
+            {% endif %}
+            {% if FOOTER_BACKGROUND %}
+            #footer {
+              background-image: linear-gradient(to top, rgba(46, 49, 65, 0.6), rgba(46, 49, 65, 0.6)), url("{{ SITEURL }}/images/{{ FOOTER_BACKGROUND }}");
+            }
+            {% endif %}
+          }
+        </style>
+        {% endif %}
+
+        {% block extra_head %}{% endblock extra_head %}
+    </head>
+    <body>
+
+        <!-- Page Wrapper -->
+            <div id="page-wrapper">
+
+                <!-- Header -->
+                    <header id="header" {% block headerclass %}{% endblock headerclass %}>
+                        <h1><a href="{{ SITEURL }}/">{{ SITENAME }}</a></h1>
+                        <nav>
+                            <a href="#menu">Menu</a>
+                        </nav>
+                    </header>
+
+                <!-- Menu -->
+                    <nav id="menu">
+                        <div class="inner">
+                            <h2>Menu</h2>
+                            <ul class="links">
+                                {% include '_menu.html' %}
+                            </ul>
+                            <a href="#" class="close">Close</a>
+                        </div>
+                    </nav>
+
+                {% block banner %}{% endblock banner %}
+
+                <!-- Wrapper -->
+                    <section id="wrapper">
+
+                    {% block content %}{% endblock content %}
+
+                    </section>
+
+                <!-- Footer -->
+                    {% block footer %}
+                        {% include '_footer.html' %}
+                    {% endblock footer %}
+
+            </div>
+
+        <!-- Scripts -->
+            <script src="{{ SITEURL }}/theme/js/skel.min.js"></script>
+            <script src="{{ SITEURL }}/theme/js/jquery.min.js"></script>
+            <script src="{{ SITEURL }}/theme/js/jquery.scrollex.min.js"></script>
+            <script src="{{ SITEURL }}/theme/js/util.js"></script>
+            <script src="{{ SITEURL }}/theme/js/main.js"></script>
+            <script src="{{ SITEURL }}/theme/vendor/jquery.magnific-popup.min.js"></script>
+            <script type="text/javascript">
+              $(document).ready(function() {
+                $('.magnific').addClass("image");
+                $('.magnific').magnificPopup({
+                    type: 'image',
+                    closeOnContentClick: true,
+                    mainClass: 'mfp-img-mobile',
+                    image: {
+                        verticalFit: true
+                    }
+                });
+              });
+            </script>
+
+    </body>
+</html>
