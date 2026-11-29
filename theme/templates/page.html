@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{# Section page (Bolt 'pages'). Ported from page.twig.
+   Shows the page body, then a features grid of its related articles
+   (matched via their `Parent` metadata), then an optional Gallery. #}
+
+{% block title %}{{ page.title }} | {{ SITENAME }}{% endblock title %}
+
+{% block content %}
+
+{% if page.image %}
+<style>
+  @media screen and (max-width: 4000px) {
+    #wrapper > header {
+      background-image: url("{{ SITEURL }}/images/{{ page.image }}");
+    }
+  }
+</style>
+{% endif %}
+
+<header>
+    <div class="inner">
+        <h2><a href="{{ SITEURL }}/" title="Retour à la page d'accueil">{{ page.title }}</a></h2>
+        <p>{{ page.summary|striptags }}</p>
+    </div>
+</header>
+
+<!-- Content -->
+    <div class="wrapper">
+        <div class="inner">
+
+            {{ page.content }}
+
+            {% set related_articles = articles|selectattr('parent', 'equalto', page.slug)|list %}
+            {% if related_articles %}
+            <section class="features">
+                {% for article in related_articles %}
+                        <article>
+                            <a class="image" href="{{ SITEURL }}/{{ article.url }}"><img src="{{ SITEURL }}/images/{{ article.image }}" alt="" /></a>
+                            <a href="{{ SITEURL }}/{{ article.url }}"><h3 class="major">{{ article.title }}</h3></a>
+                            <p>{{ article.summary|striptags }}</p>
+                            <a href="{{ SITEURL }}/{{ article.url }}" class="special">Plus de photos</a>
+                        </article>
+                    {% endfor %}
+            </section>
+            {% endif %}
+
+        </div>
+
+  {% if page.gallery %}
+    {% for image in page.gallery|gallery_list %}
+    <a href="{{ SITEURL }}/images/{{ image.filename }}" class="magnific image">
+      <img src="{{ SITEURL }}/images/{{ image.filename }}" height="276" alt="{{ image.alt }}">
+    </a>
+    {% endfor %}
+  {% endif %}
+
+    </div>
+
+{% endblock content %}

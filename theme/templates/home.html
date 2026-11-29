@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{# Home page: banner + one spotlight section per page (Bolt contenttype 'pages'),
+   each listing its related articles (matched via their `Parent` metadata). #}
+
+{% block headerclass %}class="alt"{% endblock headerclass %}
+
+{% block banner %}
+    {% include '_banner.html' %}
+{% endblock banner %}
+
+{% block content %}
+
+    {% for page in pages|sort(attribute='date') %}
+            <!-- Section {{ loop.index }} -->
+            <section id="{% if loop.first %}one{% elif loop.index == 2 %}two{% else %}three{% endif %}"
+                     class="wrapper {% if loop.index % 2 == 0 %}alt {% endif %}spotlight style{{ loop.index }}">
+                <div class="inner">
+                    {% if page.image %}
+                    <a href="{{ SITEURL }}/{{ page.url }}" class="image">
+                      <img src="{{ SITEURL }}/images/{{ page.image }}" title="Photo: Philippe Tyssandier" alt="">
+                    </a>
+                    {% endif %}
+                    <div class="content">
+                        <h2 class="major"><a href="{{ SITEURL }}/{{ page.url }}">{{ page.title }}</a></h2>
+                        <p>{{ page.summary|striptags }}</p>
+
+                        {% for article in articles if article.parent == page.slug %}
+                            &nbsp;•&nbsp;<span><a href="{{ SITEURL }}/{{ article.url }}" title="{{ article.summary|striptags }}" style="white-space: nowrap;">{{ article.title }}</a></span>
+                        {% endfor %}
+                    </div>
+                    </div>
+
+            </section>
+
+    {% endfor %}
+{% endblock content %}
